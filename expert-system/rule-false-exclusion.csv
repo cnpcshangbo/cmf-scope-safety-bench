@@ -1,0 +1,25 @@
+rule,families,fired_recovery_n1200,anchor_family_candidate,anchor_excluded_among_candidate,note
+R01,MC-01,0,11,11,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R02,MC-02,23,5,0,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R03,MC-03,59,2,0,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R04,MC-04,69,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R05,MC-04,19,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R06,MC-05,69,31,16,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R07,MC-06,120,6,3,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R08,MC-04,54,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R09,MC-04,30,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R10,MC-04,0,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R11,MC-07,113,117,85,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R12,MC-06,28,6,3,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R13,MC-06,35,6,3,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R14,MC-04,6,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R15,MC-04,0,3,1,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R16,MC-07,35,117,85,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R17,MC-08,327,233,20,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R18,MC-09,327,56,10,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R19,MC-09,137,56,10,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R20,MC-10,162,18,14,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R21,MC-10,22,18,14,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R22,MC-11,31,19,5,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R23,MC-12,6,0,0,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
+R24,MC-12,30,0,0,candidate counted for every rule admitting anchor family; overlaps double-count; catastrophic failure mostly unmapped anchor / out-of-vocabulary token
