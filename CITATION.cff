@@ -4,17 +4,20 @@ title: "Selective Abstention and Mixed Separability: Operating Characteristics o
 authors:
   - name: M-TRAIL
     location: "University of Maryland, College Park"
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/cnpcshangbo/cmf-scope-safety-bench"
 abstract: >-
-  Code, frozen preregistrations, and aggregate results for an evidence-gated,
+  Part of the code, protocols, and aggregate results for an evidence-gated,
   unranked countermeasure selector (ADMIT/S0) evaluated on the FHWA CMF
   Clearinghouse: shortlist availability (134/192 answerable queries),
   pairwise separability (H1 inconclusive after excluding 349/1,209
   shared-study pairs), miscoding false acceptance, temporal interval
-  coverage, and mechanism-rule gate ablations (HYB failed; KE developmental).
+  coverage, and mechanism-rule gate ablations (HYB failed overall; KE
+  developmental). The anchor sample is a fixed retrospective sample;
+  planned v3-recovery exclusion was not achieved as implemented and
+  overlap is unknown. This archive does not support full replay.
   Clearinghouse data and per-query outputs embedding record values are
   excluded. See DATA_RIGHTS.md.
 keywords:

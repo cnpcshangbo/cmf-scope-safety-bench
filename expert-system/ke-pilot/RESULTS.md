@@ -22,7 +22,7 @@ candidate-set semantics + protocol (unmapped abstain, never exclude).
 | Mapping coverage treatments | 82.2% | 82.2% | 33.3% | — |
 | Hit@5 recovery | 0.1508 | 0.1592 | 0.1275 | 0.1558/0.1633 |
 | Hit diff vs REF | -0.50pp CI[-1.08,0.08] | -0.42pp CI[-1.17,0.25] | -2.83pp | — |
-| Answered hard / recovery | 55.2% / 62.8% | 54.7% / 63.3% | 31.7%/36.2% | 85.7%/92% |
+| Answered hard / recovery | 55.2% / 62.8% | 54.6% / 63.3% | 31.7%/36.2% | 85.7%/92% |
 | FA hard | 31/235=13.2% | 32/236=13.6% | 0/235 | 13.2% |
 | Noise confident error | 12.8% | — | 0% (cov collapse) | 39.6% |
 | Anchor excluded plain | 10.6% | 10.7% | 72.0% | — |

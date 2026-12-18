@@ -1,5 +1,7 @@
 # Historical bench (bench/, scripts/): Python >= 3.9 standard library only.
 # Some experiment scripts (calibration/, pivot/v3_exp23_ranking_noise.py)
-# additionally use numpy and scipy.
+# additionally use numpy and scipy; calibration/e2_abstention.py also
+# uses matplotlib.
 numpy
 scipy
+matplotlib
