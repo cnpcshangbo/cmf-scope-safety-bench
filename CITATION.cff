@@ -1,20 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this test bench, please cite it as below."
-title: "CMF scope-safety test bench: safe to exclude, not yet safe to rank"
+title: "Selective Abstention and Mixed Separability: Operating Characteristics of Evidence-Gated Countermeasure Selection from the FHWA CMF Clearinghouse"
 authors:
   - name: M-TRAIL
     location: "University of Maryland, College Park"
-version: 0.1.0
+version: 1.0.0
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/cnpcshangbo/cmf-scope-safety-bench"
 abstract: >-
-  A test bench for automated countermeasure selection from the FHWA CMF
-  Clearinghouse. The runner evaluates scope safety, temporal interval
-  calibration, abstention and diagnosis noise. A separate function checks
-  narration faithfulness. The release includes a reference selector with
-  strict applicability tiers and study-aggregated random-effects pooling,
-  comparator selectors and synthetic example data. Clearinghouse data are
+  Code, frozen preregistrations, and aggregate results for an evidence-gated,
+  unranked countermeasure selector (ADMIT/S0) evaluated on the FHWA CMF
+  Clearinghouse: shortlist availability (134/192 answerable queries),
+  pairwise separability (H1 inconclusive after excluding 349/1,209
+  shared-study pairs), miscoding false acceptance, temporal interval
+  coverage, and mechanism-rule gate ablations (HYB failed; KE developmental).
+  Clearinghouse data and per-query outputs embedding record values are
   excluded. See DATA_RIGHTS.md.
 keywords:
   - crash modification factors

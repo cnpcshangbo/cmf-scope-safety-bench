@@ -1,143 +1,104 @@
-# CMF scope-safety test bench
+# Selective Abstention and Mixed Separability
 
-How reliably can software select road-safety countermeasures from the FHWA
-Crash Modification Factors (CMF) Clearinghouse? The reference selector
-excludes out-of-scope treatments by construction under the tier definitions
-it shares with the scorer. Engineer agreement with those definitions remains
-untested. Abstention on unanswerable queries is an empirical result and can
-fail on new queries. The study has yet to establish reliable ranking.
+Code, frozen preregistrations, and aggregate results accompanying
+*Selective Abstention and Mixed Separability: Operating Characteristics of
+Evidence-Gated Countermeasure Selection from the FHWA CMF Clearinghouse*
+(M-TRAIL, University of Maryland, College Park, 2026).
 
-This repository accompanies *Safe to Exclude, Not Yet Safe to Rank*
-(M-TRAIL, University of Maryland, College Park, working draft, 2026).
-The runner executes **axes 1–4**. A separate function checks narration
-against evidence-card inputs for axis 5.
+How often does crash evidence support a choice of countermeasures? The
+evidence-gated selector (ADMIT/S0) requires a Tier~1-rule match to the stated
+diagnosis (the prespecified tier rule of the paper — partial crash-type
+overlap can suffice, and roadway/area/traffic control need only be
+non-disjoint; Tier~1 is not identity on all six fields), at least two studies
+with usable standard errors, and a pooled 95% confidence interval below one.
+It returns an unranked shortlist or abstains with a typed reason
+(`ABSTAIN-SCOPE` / `ABSTAIN-EVIDENCE`).
 
-## The five axes in the historical study
+## Headline results (paper, 2026-12-17 version)
 
-| # | Axis | Question | Headline result on the study snapshot |
-|---|---|---|---|
-| 1 | Scope safety | Does the shortlist contain treatments studied for a different crash problem? | Rule-style and text-retrieval selectors put an out-of-scope treatment in 26–36% of top-five slots and answered every unanswerable query. The reference selector excluded all Tier-3 treatments. |
-| 2 | Temporal calibration | Does a nominal 95% prediction interval cover later studies? | No. Coverage is 0.667. A frozen inflation factor restores coverage to 0.941 only by widening the interval to a ~124-fold range, too wide to separate treatments. |
-| 3 | Abstention | Does the system stay silent when evidence is thin? | At the registered threshold the reference selector answered 84% of queries. Observed false accepts were 0/120 and 0/121 on a fresh seed. |
-| 4 | Diagnosis noise | What if the diagnosed crash problem is miscoded? | The system confidently answers the wrong diagnosis. Top-five overlap falls to 0.382 at 30% field perturbation while abstention barely moves. Repairs help, and each one fails its pre-registered bar. |
-| 5 | Narration faithfulness | Does a generated brief stay inside its evidence card? | Card-locked narration: 0/120 briefs with untraced numbers vs 24/120 unconstrained; benefit-claim violations 8.7% vs 62.5% (lexicon-measured, manually audited). |
+- In a quasi-confirmatory test of 193 fresh anchor queries from 110 studies,
+  192 had a Tier~1 treatment. S0 returned candidates for 134/192 (69.8%,
+  95% CI [0.623, 0.772]) and at least two options for 55.7%. It abstained for
+  insufficient evidence on 58 queries and for lack of a Tier~1 treatment on
+  one (H4 met).
+- Of 1,209 displayed pairs, 349 (28.9%) shared a study and were excluded.
+  Among the remaining 860 pairs, 55.5% were separable at 1.96 standard
+  errors. The low-separability hypothesis (H1) was **inconclusive** (wider
+  scenario-cluster CI [0.498, 0.598]; support decisively rejected,
+  falsification missed by 0.002). No safe-to-shortlist or safe-to-exclude
+  claim is made; erroneous exclusion against independent human applicability
+  judgments is unmeasured.
+- Under simulated miscoding of 189 unanswerable scenarios, false acceptance
+  was 0.285 for the Tier~1 gate alone and 0.0038 for S0, at a 40.4-point
+  cost in originally answerable coverage (H2, an operating-point quantity,
+  not noise detection).
+- Mechanism-rule gates (ablations, not in the online selector): the blind
+  fail-closed HYB gate failed its preregistered bar — catastrophic false
+  exclusion 346/1,200 (28.8%, one-sided 95% upper bound 31.0% vs <1%).
+  The developmental fail-open KE gate reached 4–5/1,200 (0.33–0.42%) with
+  plain exclusion of 10.6–10.7% (hypothesis-generating). Both use the same
+  implemented catastrophic-FE predicate (at least one Tier~1 treatment under
+  the reference selector, none admitted Tier~1; denominator all 1,200
+  recovery queries); the HYB preregistration stated a stricter definition
+  whose count cannot be recovered from saved per-query outputs.
+- Temporal interval coverage: the original DerSimonian–Laird prediction
+  interval covered 34/51 later-study medians; distribution integration
+  covered 46/51 in exploratory reanalysis. The preregistered Bayesian
+  posterior-predictive check (48/51) is formally INVALID under its frozen
+  numerical-stability gate. No calibration PASS is claimed.
 
-A sixth diagnostic, retrievability, is reported alongside: ranking by
-interval precision alone selects precise nulls (88.5% of top-five slots are
-single-study, median pooled CMF 0.97). Replication-first ordering recovers
-much of the loss (Hit@5 0.047 → 0.130, fresh-seed confirmed) and still trails
-a popularity baseline. Aggregate tables are in
-[docs/RESULTS.md](docs/RESULTS.md); per-query outputs are not redistributed
-because they embed Clearinghouse record values (see
-[DATA_RIGHTS.md](DATA_RIGHTS.md)).
-
-## Quickstart
-
-No third-party packages. Python 3.9 or later.
-
-```bash
-# Smoke test on synthetic data (no download needed)
-python3 -m unittest discover -s tests -v
-
-# Run axes 1–4 on synthetic records
-python3 scripts/run_bench.py --synthetic
-
-# Run axes 1–4 on your own Clearinghouse CSV
-# (instructions and rights notes in DATA_RIGHTS.md)
-CMF_CSV=/path/to/cmfclearinghouse.csv python3 scripts/run_bench.py --seed 20261217
-```
-
-The CLI reports scope metrics, Hit@5, pooled prediction-interval coverage,
-abstention at a fixed 0.50 threshold, and diagnosis-noise results. The
-historical TF-IDF comparator, interval calibration variants, area under the
-risk–coverage curve (AURC), bootstrap analyses, and narration experiment
-are outside this run. For one brief, call
-`bench.axes.narration_checks(brief, allowed_numbers, supported)` with the
-numbers and benefit verdict from its evidence card.
-
-`examples/synthetic_records.csv` contains the 17 fields used by the bench,
-a subset of the 183 fields in the study export. Each synthetic study has
-one publication year. The generator includes replicated treatments and
-deliberate "lures" with low CMFs and five stars in a different crash scope.
-The smoke tests check that ranking by lowest CMF can return out-of-scope
-records and that the reference selector excludes them.
+An earlier historical study in this repository (five-axis bench, `bench/`,
+`docs/RESULTS.md`) was titled *Safe to Exclude, Not Yet Safe to Rank*; that
+title and its claims are superseded by the paper above. The historical
+runner and results are retained for provenance.
 
 ## What is in here
 
-- `bench/core.py` implements the record model, reference selector and
-  comparators. `tier_of` returns an integer only (1 exact, 2 broadened,
-  3 rejected). It supplies no rejection reasons. The reference selector
-  excludes Tier 3 and pools ln CMF within studies before applying
-  DerSimonian–Laird random effects across studies. Its ranking uses neither
-  popularity nor estimated benefit. Comparators include the benefit-weighted
-  pilot, context scoring with and without counts, lowest CMF, highest star
-  rating and Numetric-style Boolean rules.
-- `bench/axes.py` generates queries, scores axes 1–4 and Hit@k, and provides
-  the lexical narration checker. Each query holds out the entire anchor
-  study. For axes 1 and 3, ordinary anchors with no remaining Tier-1 treatment
-  are counted in `n_excluded_no_tier1` and excluded from scoring. Deliberately
-  unanswerable queries remain in the false-accept and coverage denominators.
-  Only `v2` abstains (below the 0.50 confidence threshold); comparators have
-  no abstention threshold and answer whenever their ranking is non-empty.
-  `svr_at_k`, `hit_at_k`, and `tradeoff_recall` are answered-only metrics
-  computed over answered answerable queries (abstained queries receive no
-  credit and are tracked via `n_answerable_answered`, `coverage_answerable`,
-  and overall `coverage_answered`).
-  Axis 4 uses the noisy diagnosis to decide whether to answer and the original
-  diagnosis to score each returned treatment's best available tier.
-- `bench/synthetic.py` generates the deterministic synthetic corpus.
-- `docs/PREREGISTRATION-TEMPLATE.md`: the template used to register axes,
-  bars, and seeds before running. Fill it in before you look at outcomes;
-  anything decided after seeing outcomes is labelled post-hoc and needs a
-  fresh seed.
-- `docs/RESULTS.md`, `results/summary_tables.csv`: aggregate results from
-  the study, failures included.
+- `shortlist/` — S0 shortlist experiment: preregistration (with amendments),
+  manifest, runner, aggregate dev/confirm results (H1/H2/H3/H4/H5).
+- `pivot/` — shared core modules used by the experiment scripts (tier rule,
+  pooling, confidence score, query builders, noise models). The tier function
+  returns the tier only; it emits no reason codes.
+- `calibration/` — E1 temporal prediction-interval and E2 abstention
+  experiments: preregistrations, results, audits, aggregate JSON.
+- `expert-system/` — HYB blind rule gate (preregistration, rules, audits,
+  runner, aggregate results) and `ke-pilot/` (developmental fail-open KE
+  pilot: rules, preregistration, results, runner).
+- `head-to-head/` — Dai-style deterministic retrieval comparison
+  (preregistration, runner, aggregate results). These are local
+  approximations, not Dai et al.'s model.
+- `bench/`, `scripts/`, `tests/`, `examples/` — historical five-axis bench
+  and synthetic smoke tests (no Clearinghouse values).
 
-## Reproducibility
+## Data and reproduction boundary
 
-- Study snapshot: 10,178 records, 183 fields, 603 studies, 1,290 treatments.
-  Only 549 records carry an adjusted standard error; 35.2% have no usable
-  standard error at all. SHA-256 of the snapshot CSV:
-  `e9229433bbcb06340ea4cc3693a1d3474be24a7054a5139f334c3dab644a8cd7`.
-  External review on 2026-12-17 matched this hash to the September 15, 2026
-  release. A different hash identifies a different snapshot.
-- The runner uses `--seed` (default 20261217) for synthetic generation and
-  query sampling. Diagnosis noise uses `seed + 4` (default 20261221).
-  The historical confirmation round used base seed 20261218.
-- The CSV isn't in this repository. [DATA_RIGHTS.md](DATA_RIGHTS.md)
-  explains why, and where to get it.
+The FHWA CMF Clearinghouse bulk file is **not** redistributed (its download
+page states no redistribution licence; see [DATA_RIGHTS.md](DATA_RIGHTS.md)).
+Per-query outputs that embed Clearinghouse record values are likewise not
+included. To rerun the experiments, download the snapshot yourself, verify
+its SHA-256 against DATA_RIGHTS.md, and point the code at it:
 
-## Limitations, stated plainly
+```bash
+export CMF_CSV=/path/to/cmfclearinghouse.csv
+python3 shortlist/run_shortlist.py --help
+```
 
-This bench is a research instrument, not a deployment-ready selector, and
-the study it comes from is not yet a submission-ready paper. External review
-returned NO-GO for submission as framed, twice; the failures above are part
-of the record, not edited out. Known limits:
+Aggregate results, preregistrations, manifests (query ids and hashes), and
+query-generation code with seeds are included, so the reported aggregates
+can be regenerated from a locally downloaded snapshot. Some historical runs
+used sampling/scoring that differ from the current runners in the ways their
+documentation states; the paper's aggregate outputs are the record of those
+runs.
 
-- Scope labels come from the same tier definitions the reference selector
-  enforces, so its zero scope-violation rate validates the implementation
-  and exposes baseline leakage. It doesn't show that engineers agree with
-  the tiers. A blinded engineer study is designed but hasn't been run; no
-  engineer has used this tool.
-- Intervals under-cover (axis 2), ranking by precision selects precise
-  nulls, and diagnosis noise is absorbed badly (axis 4). Partial-pooling and
-  evidence-state variants improved width and retrievability and still missed
-  their registered bars on coverage and false accepts.
-- Narration checks are lexical. In the study, flagged cases were audited by
-  hand; the lexicon produced false positives, which were reported rather
-  than tuned away.
-- The Numetric-style comparator approximates the vendor's rules. The
-  released bench fixes tier attribution by scoring the selected record
-  and fixes trade-off joins by requiring a specific crash type disjoint
-  from the query. Comparator results will differ slightly from the
-  historical study tables, which retain the original figures.
-- The study flagged a possible transcription error in one Clearinghouse
-  record. The discrepancy remains unresolved and the source data are unchanged.
+Smoke test on synthetic data (no download needed):
 
-## Citation and license
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/run_bench.py --synthetic
+```
 
-See [CITATION.cff](CITATION.cff). The [MIT license](LICENSE) covers the
-code, documentation, synthetic example CSV (`examples/synthetic_records.csv`),
-and aggregate results CSV (`results/summary_tables.csv`) in this repository.
-It does not cover FHWA CMF Clearinghouse data, which are not included; see
-[DATA_RIGHTS.md](DATA_RIGHTS.md).
+## Licence
+
+MIT (see [LICENSE](LICENSE)) for code, documentation, synthetic example
+data, and aggregate results. It does not cover FHWA CMF Clearinghouse data,
+which are not included.

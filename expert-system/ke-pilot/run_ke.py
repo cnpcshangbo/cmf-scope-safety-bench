@@ -3,9 +3,9 @@
 Reuses HYB evaluate() with KE families/admission monkey-patched."""
 import json, os, sys, random, statistics, hashlib
 HERE=os.path.dirname(os.path.abspath(__file__))
-EXP=os.path.join(os.path.dirname(HERE),"expert")
-sys.path.insert(0,EXP); sys.path.insert(0,os.path.join(os.path.dirname(HERE),"pivot"))
-sys.path.insert(0,os.path.join(os.path.dirname(HERE),"head-to-head"))
+EXP=os.path.dirname(HERE)
+sys.path.insert(0,EXP); sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(HERE)),"pivot"))
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(HERE)),"head-to-head"))
 import run_hyb
 from common import load, Query
 from collections import defaultdict

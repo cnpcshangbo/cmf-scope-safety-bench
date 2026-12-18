@@ -81,6 +81,11 @@ which file that would be.
   (rates, coverages, counts) from the study. No record-level values.
 - Query generation code and seeds, so query sets can be rebuilt from a
   user-downloaded snapshot rather than shipped as record lists.
+- `shortlist/`, `calibration/`, `expert-system/`, `head-to-head/`, and
+  `pivot/`: preregistrations, experiment code, manifests (query ids and
+  hashes), and aggregate results for the current paper. Per-query outputs
+  from these experiments embed Clearinghouse record values and are not
+  included, for the same reason as the bulk file.
 
 The [MIT License](LICENSE) covers the code, documentation, synthetic example
 CSV (`examples/synthetic_records.csv`), and aggregate results CSV
