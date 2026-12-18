@@ -1,0 +1,25 @@
+axis,system_or_variant,metric,value,note
+1_scope,reference_v2,svr_at_5,0.000,800 hard-negative queries
+1_scope,pilot_v1,svr_at_5,0.083,
+1_scope,numetric_style,svr_at_5,0.255,Boolean-rules approximation not vendor product
+1_scope,tfidf,svr_at_5,0.364,0.636 in sparse stratum
+1_scope,lowest_cmf,svr_at_5,0.916,
+1_scope,highest_star,svr_at_5,0.985,
+1_scope,reference_v2,false_accept,0/120,unanswerable queries
+1_scope,reference_v2,tradeoff_recall,0.721,
+2_calibration,random_effects_pi,coverage_95,0.667,51 pairs 32 cells bank<=2019 test>2019
+2_calibration,highest_star_wald,coverage_95,0.569,
+2_calibration,calibrated_inflation_lambda_4.51,coverage_95,0.941,mean log-width 4.820; registered width bar failed
+2_calibration,partial_pooling_eb,coverage_95,0.784,mean log-width 1.009; below 0.85 bar
+2_calibration,partial_pooling_variance_floor,coverage_95,0.824,mean log-width 1.283; below 0.85 bar
+3_abstention,reference_v2,scope_aurc,0.0117,
+3_abstention,reference_v2,coverage_at_threshold_0.50,0.84,false-accept 0/120 and 0/121 fresh seed
+4_noise,reference_v2,jaccard_at_5_p0.30,0.382,abstention 0.048 to 0.078; escalation falsified
+4_noise,marginalization_rerank,abstention_p0.30,0.203,escalation met; safety and fidelity bars failed
+5_narration,card_locked,untraced_number_briefs,0/120,unconstrained 24/120
+5_narration,card_locked,benefit_claim_violation_rate,0.087,unconstrained 0.625; lexicon-measured manually audited
+5_narration,card_locked,abstention_compliance,20/20,unconstrained 12/20
+6_retrievability,reference_v2,hit_at_5,0.047,fresh seed 0.045
+6_retrievability,v2.1_replication_first,hit_at_5,0.130,post-hoc; fresh-seed confirmed
+6_retrievability,v3_evidence_state,hit_at_5,0.156,retrievability bar met; false-accept 18/114 safety bar failed
+6_retrievability,context_count_popularity,hit_at_5,0.193-0.214,

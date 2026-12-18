@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this test bench, please cite it as below."
+title: "CMF scope-safety test bench: safe to exclude, not yet safe to rank"
+authors:
+  - name: M-TRAIL
+    location: "University of Maryland, College Park"
+version: 0.1.0
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/cnpcshangbo/cmf-scope-safety-bench"
+abstract: >-
+  A test bench for automated countermeasure selection from the FHWA CMF
+  Clearinghouse. The runner evaluates scope safety, temporal interval
+  calibration, abstention and diagnosis noise. A separate function checks
+  narration faithfulness. The release includes a reference selector with
+  strict applicability tiers and study-aggregated random-effects pooling,
+  comparator selectors and synthetic example data. Clearinghouse data are
+  excluded. See DATA_RIGHTS.md.
+keywords:
+  - crash modification factors
+  - CMF Clearinghouse
+  - countermeasure selection
+  - scope safety
+  - abstention
+  - calibration
